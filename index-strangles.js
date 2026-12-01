@@ -49,7 +49,7 @@ function RunIndexStranglesCandidates(afterHours, test)
     // Check for day changes on weekdays
     if (currentTime.getDay() > marketSunday && currentTime.getDay() < marketSaturday)
     {
-      if (currentTime.getDate() > nextUpdateTime.getDate())
+      if (currentTime.getDate() > nextUpdateTime.getDate() && nextUpdateTime.getDate() != 1)
       {
         // Force refresh on day changes
         forceRefreshNow = true;
