@@ -44,23 +44,23 @@ function RunIndexStranglesCandidates(afterHours, test)
     
     SetValueByName(sheetID, forceRefreshNowName, "", verbose);
   }
-  else
-  {
-    // Check for day changes on weekdays
-    if (currentTime.getDay() > marketSunday && currentTime.getDay() < marketSaturday)
-    {
-      if (currentTime.getDate() > nextUpdateTime.getDate() && nextUpdateTime.getDate() != 1)
-      {
-        // Force refresh on day changes
-        forceRefreshNow = true;
-      }
-      else if (currentTime.getMonth() != nextUpdateTime.getMonth() && currentTime.getDate() == 1)
-      {
-        // Force refresh on day changes (special case for first day of the month)
-        forceRefreshNow = true;
-      }
-    }
-  }
+  // else
+  // {
+  //   // Check for day changes on weekdays
+  //   if (currentTime.getDay() > marketSunday && currentTime.getDay() < marketSaturday)
+  //   {
+  //     if (currentTime.getDate() > nextUpdateTime.getDate() && nextUpdateTime.getDate() != 1)
+  //     {
+  //       // Force refresh on day changes
+  //       forceRefreshNow = true;
+  //     }
+  //     else if (currentTime.getMonth() != nextUpdateTime.getMonth() && currentTime.getDate() == 1)
+  //     {
+  //       // Force refresh on day changes (special case for first day of the month)
+  //       forceRefreshNow = true;
+  //     }
+  //   }
+  // }
   
   if (forceRefreshNow || ((IsMarketOpen(sheetID, optionPrices, verbose) || afterHours) && (currentTime > nextUpdateTime)))
   {
